@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Booking &amp; Tourist Preference Analysis</title>
+    <style>
+        /* Reset default browser spacing */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #222222;
+            color: #ffffff;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: orange;
+        }
+
+        .menu {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .menu a:hover {
+            color: orange;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .buttons a {
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-orange {
+            background-color: orange;
+            color: #ffffff;
+        }
+
+        .btn-white {
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        /* Outer Page Container */
+        .page-container {
+            max-width: 950px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border: 2px solid #333333;
+            padding: 25px;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 20px 10px;
+            background-color: #eeeeee;
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+
+        .welcome h1 {
+            font-size: 26px;
+            color: #111111;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            font-size: 14px;
+            color: #555555;
+        }
+
+        h2 {
+            color: #222222;
+            margin: 20px 0 12px 0;
+            font-size: 20px;
+        }
+
+        /* Package Cards */
+        .cards-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 15px 0;
+        }
+
+        .travel-card {
+            width: 270px;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .badge-circle {
+            width: 50px;
+            height: 50px;
+            background-color: dodgerblue;
+            color: #ffffff;
+            border-radius: 50%;
+            margin: 0 auto 12px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #111111;
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #666666;
+            margin-bottom: 10px;
+        }
+
+        .card-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #198754;
+            margin-bottom: 12px;
+        }
+
+        .book-btn {
+            display: inline-block;
+            width: 100%;
+            background-color: #0d6efd;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 4px;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .book-btn:hover {
+            background-color: #0b5ed7;
+        }
+
+        /* Lists Styling */
+        .info-list {
+            margin-left: 25px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #333333;
+        }
+
+        dl {
+            margin-left: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        dt {
+            margin-top: 8px;
+            color: #111111;
+        }
+
+        dd {
+            margin-left: 20px;
+            color: #555555;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        caption {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        thead {
+            background-color: #222222;
+            color: #ffffff;
+        }
+
+        /* Form Styling */
+        .form-box {
+            background-color: #f9f9f9;
+            border: 1px solid #dddddd;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+
+        .form-box label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-box input[type="text"],
+        .form-box input[type="email"],
+        .form-box input[type="tel"],
+        .form-box input[type="date"],
+        .form-box select,
+        .form-box textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+        }
+
+        .submit-btn {
+            background-color: #198754;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .reset-btn {
+            background-color: #666666;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #333333;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .menu {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+            .buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Travel<span>Scope</span></div>
+        <ul class="menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#packages">Cities</a></li>
+            <li><a href="#analysis">Preference Analysis</a></li>
+            <li><a href="#booking">Book Trip</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="buttons">
+            <a href="#analysis" class="btn-orange">View Data</a>
+            <a href="#booking" class="btn-white">Book Now</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="page-container">
+
+        <!-- Header Section -->
+        <div class="welcome" id="home">
+            <h1>Travel Booking &amp; Tourist Preference Analysis</h1>
+            <p>Explore popular Indian cities and tourist preference data across seasons and budgets.</p>
+        </div>
+
+        <hr>
+
+        <!-- City Packages Section -->
+        <h2 id="packages">Popular Destination Cities</h2>
+        <div class="cards-container">
+            <div class="travel-card">
+                <div class="badge-circle">GOA</div>
+                <div class="card-title">Goa</div>
+                <div class="card-desc">3 Nights / 4 Days. Beaches, water sports, and coastal sightseeing.</div>
+                <div class="card-price">&#8377;8,500 / person</div>
+                <a href="#booking" class="book-btn">Book Goa</a>
+            </div>
+
+            <div class="travel-card">
+                <div class="badge-circle">MNL</div>
+                <div class="card-title">Manali</div>
+                <div class="card-desc">4 Nights / 5 Days. Solang Valley, Rohtang Pass, and snow trekking.</div>
+                <div class="card-price">&#8377;10,200 / person</div>
+                <a href="#booking" class="book-btn">Book Manali</a>
+            </div>
+
+            <div class="travel-card">
+                <div class="badge-circle">JPR</div>
+                <div class="card-title">Jaipur</div>
+                <div class="card-desc">2 Nights / 3 Days. Amer Fort, Hawa Mahal, and local heritage markets.</div>
+                <div class="card-price">&#8377;6,000 / person</div>
+                <a href="#booking" class="book-btn">Book Jaipur</a>
+            </div>
+
+            <div class="travel-card">
+                <div class="badge-circle">VNS</div>
+                <div class="card-title">Varanasi</div>
+                <div class="card-desc">2 Nights / 3 Days. Ganga Aarti, ancient ghats, and cultural temples.</div>
+                <div class="card-price">&#8377;5,500 / person</div>
+                <a href="#booking" class="book-btn">Book Varanasi</a>
+            </div>
+
+            <div class="travel-card">
+                <div class="badge-circle">RSK</div>
+                <div class="card-title">Rishikesh</div>
+                <div class="card-desc">2 Nights / 3 Days. River rafting, Laxman Jhula, and riverside camping.</div>
+                <div class="card-price">&#8377;4,800 / person</div>
+                <a href="#booking" class="book-btn">Book Rishikesh</a>
+            </div>
+
+            <div class="travel-card">
+                <div class="badge-circle">MNR</div>
+                <div class="card-title">Munnar</div>
+                <div class="card-desc">4 Nights / 5 Days. Tea plantations, hill viewpoints, and nature trails.</div>
+                <div class="card-price">&#8377;12,500 / person</div>
+                <a href="#booking" class="book-btn">Book Munnar</a>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Data Analysis Table -->
+        <h2 id="analysis">City-Wise Tourist Preference Analysis</h2>
+        <p style="font-size: 14px; color: #444444;">Survey analysis of domestic tourist preferences across major Indian cities:</p>
+
+        <table border="2">
+            <caption>Tourist Preference &amp; City Budget Dataset</caption>
+            <thead>
+                <tr>
+                    <th>City</th>
+                    <th>Tourism Category</th>
+                    <th>Peak Season</th>
+                    <th>Avg. Cost</th>
+                    <th>Preference Share</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Manali</b></td>
+                    <td rowspan="2">Adventure &amp; Hills</td>
+                    <td rowspan="3">Winter (Oct &ndash; Feb)</td>
+                    <td>&#8377;10,200</td>
+                    <td>24%</td>
+                </tr>
+                <tr>
+                    <td><b>Rishikesh</b></td>
+                    <td>&#8377;4,800</td>
+                    <td>16%</td>
+                </tr>
+                <tr>
+                    <td><b>Goa</b></td>
+                    <td>Beach &amp; Leisure</td>
+                    <td>&#8377;8,500</td>
+                    <td>25%</td>
+                </tr>
+                <tr>
+                    <td><b>Jaipur</b></td>
+                    <td rowspan="2">Heritage &amp; Spiritual</td>
+                    <td rowspan="2">Autumn &ndash; Spring</td>
+                    <td>&#8377;6,000</td>
+                    <td>15%</td>
+                </tr>
+                <tr>
+                    <td><b>Varanasi</b></td>
+                    <td>&#8377;5,500</td>
+                    <td>10%</td>
+                </tr>
+                <tr>
+                    <td colspan="3"><b>Munnar (Hill Station &amp; Nature Special)</b></td>
+                    <td>&#8377;12,500</td>
+                    <td>10%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Description List -->
+        <h2>Key Findings by Traveler Group</h2>
+        <dl>
+            <dt><b>1. Students &amp; Youth (Age 18&ndash;25)</b></dt>
+            <dd>High preference for Goa, Manali, and Rishikesh due to adventure activities and group packages.</dd>
+
+            <dt><b>2. Family Tourists (Age 26&ndash;50)</b></dt>
+            <dd>Prefer Jaipur, Varanasi, and Munnar for comfortable sightseeing, culture, and scenic stays.</dd>
+        </dl>
+
+        <!-- Ordered List -->
+        <h2>Top Factors Affecting City Selection</h2>
+        <ol class="info-list">
+            <li>Package Budget &amp; Travel Distance</li>
+            <li>Weather &amp; Holiday Season</li>
+            <li>Transport Connectivity (Train, Flight, Bus)</li>
+        </ol>
+
+        <hr>
+
+        <!-- Booking Form -->
+        <h2 id="booking">Travel Booking Form</h2>
+        <div class="form-box">
+            <form action="#" method="post">
+                <label for="fullname">Full Name:</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                <br><br>
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" placeholder="Enter valid email address" required>
+                <br><br>
+
+                <label for="contact">Contact Number:</label>
+                <input type="tel" id="contact" name="contact" placeholder="Enter phone number" required>
+                <br><br>
+
+                <label for="destination">Select Destination City:</label>
+                <select id="destination" name="destination" required>
+                    <option value="">-- Select City --</option>
+                    <option value="goa">Goa (&#8377;8,500)</option>
+                    <option value="manali">Manali (&#8377;10,200)</option>
+                    <option value="jaipur">Jaipur (&#8377;6,000)</option>
+                    <option value="varanasi">Varanasi (&#8377;5,500)</option>
+                    <option value="rishikesh">Rishikesh (&#8377;4,800)</option>
+                    <option value="munnar">Munnar (&#8377;12,500)</option>
+                </select>
+                <br><br>
+
+                <label for="checkin">Check-in Date:</label>
+                <input type="date" id="checkin" name="checkin" required>
+                <br><br>
+
+                <label for="checkout">Check-out Date:</label>
+                <input type="date" id="checkout" name="checkout" required>
+                <br><br>
+
+                <label>Preferred Travel Mode:</label><br>
+                <input type="radio" id="train" name="mode" value="train" required>
+                <label for="train">Train</label>
+                <input type="radio" id="flight" name="mode" value="flight">
+                <label for="flight">Flight</label>
+                <input type="radio" id="bus" name="mode" value="bus">
+                <label for="bus">Volvo Bus</label>
+                <br><br>
+
+                <label for="notes">Special Requests:</label><br>
+                <textarea id="notes" name="notes" rows="4" cols="30" placeholder="Enter hotel or meal preferences"></textarea>
+                <br><br>
+
+                <input type="submit" value="Confirm Booking" class="submit-btn">
+                <input type="reset" value="Clear Form" class="reset-btn">
+            </form>
+        </div>
+
+        <hr style="margin-top: 25px;">
+
+        <!-- Footer -->
+        <footer id="contact">
+            <p>Email: support@travelscopeindia.com</p>
+            <p>&copy; 2027 Travel Booking &amp; Tourist Preference Analysis</p>
+            <br>
+            <p>
+                Tanuja Singh <br>
+                Branch - CSE DS3 <br>
+                2026B15410160
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
